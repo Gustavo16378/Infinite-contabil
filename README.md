@@ -84,7 +84,7 @@ wrangler pages deploy dist --project-name infinite-contabil
 
 ## Pendências após o deploy
 
-- **Substituir a URL de produção** nos placeholders `https://SUBSTITUIR-URL-PRODUCAO.com.br` do [`index.html`](index.html) (canonical, `og:url`, `og:image`, `twitter:image`) — marcados com `<!-- TODO: substituir URL de produção após deploy -->`.
+- **URL de produção** configurada como `https://infinite-contabil.pages.dev` em [`index.html`](index.html) (canonical, `og:url`, `og:image`, `twitter:image`). Ao migrar para o domínio definitivo (ex.: `infinitecontabil.com.br`), atualizar esses quatro pontos.
 - **Validar com o cliente** os números da seção _Em números_, o endereço completo e o horário de atendimento (marcados com `// PLACEHOLDER`/`// TODO` em `src/data/`).
 - Substituir o **retrato do contador** e o **depoimento** ilustrativos pelos oficiais.
 
