@@ -1,21 +1,22 @@
 # Infinite Contábil
 
-Site institucional _one-page_ da **Infinite Contábil** — escritório de contabilidade em Palmas–TO (Euripedes Jr, CRC TO 2431). Estética dark luxury editorial: charcoal profundo, dourado da logo, serifada _Fraunces_ para títulos.
+Site institucional da **Infinite Contábil** — escritório de contabilidade e perícia contábil em Palmas–TO (Euripedes Jr, CRC TO 2431). Estética dark luxury editorial: charcoal profundo, dourado cor-mãe `#9E6302` com apoio caramelo `#C99753`, serifada _Fraunces_ para títulos e _Archivo_ para o corpo.
 
-Construído a partir do protótipo navegável (`prototipo.html`), que é a fonte da verdade de layout, paleta, tipografia, textos e animações.
+Construído a partir dos protótipos navegáveis (`prototipo.html` — home; `artigo-mei-ou-me.html` — artigo), que são a fonte da verdade de layout, paleta, tipografia, textos e animações.
 
 ## Stack
 
 - **Vite** + **React 18** + **TypeScript** (strict)
+- **react-router-dom** 6 (home `/` + página de artigo `/artigos/:slug`)
 - **Tailwind CSS** 3
-- Deploy alvo: **Cloudflare Pages** (build estático → `dist`)
+- Deploy alvo: **Cloudflare Pages** (build estático → `dist`, com SPA fallback)
 
 ## Rodando localmente
 
 ```bash
 npm install
 npm run dev        # servidor de desenvolvimento (http://localhost:5173)
-npm run build      # build de produção em /dist
+npm run build      # build de produção em /dist (tsc -b && vite build)
 npm run preview    # pré-visualiza o build de produção
 npm run typecheck  # checagem de tipos sem emitir
 ```
@@ -26,31 +27,45 @@ Todo o conteúdo textual vive tipado em [`src/data/`](src/data/) — os componen
 
 ```
 src/
-  data/            Conteúdo tipado (site, contato, hero, numeros, frentes,
-                   segmentos, contador, depoimento, metodo, faq, localizacao, cta)
+  data/            Conteúdo tipado: site, contato, hero, marquee, frentes,
+                   segmentos, obrigacoes, depoimento, contador, metodo, faq,
+                   alcance, localizacao, cta, artigos, imagens, types
   hooks/           useScrollDirection, useReveal, useCounters, useParallax,
-                   usePrefersReducedMotion
-  lib/             scroll.ts (rolagem suave até âncoras)
+                   usePrefersReducedMotion, useDocumentMeta
+  lib/             scroll.ts (salto instantâneo até âncoras),
+                   anchorHref.ts (links de âncora route-aware)
   components/
-    ui/            Logo, Diamond, SectionEyebrow, SectionCorner,
-                   InfinityMark, GoldButton
+    ui/            Logo, Diamond, SectionEyebrow, InfinityMark, GoldButton
     layout/        Navbar, MobileMenu (portal), Footer
-    sections/      Hero, Numeros, Marquee, Frentes (+ FrentePanel),
-                   ParaQuem, Depoimento, Contador, Metodo,
-                   FAQ (+ FaqItem), Localizacao, CtaFinal
-  App.tsx          Registra os efeitos de scroll e monta as seções
-  main.tsx         Entrada React
-  index.css        Base, keyframes, utilitários de hover e regras responsivas
-public/            favicon.svg, apple-touch-icon.svg, og-image.jpg, og-image.svg
+    sections/      Hero, Marquee, Frentes (+ FrentePanel), ParaQuem,
+                   Obrigacoes, Depoimento, Contador, Metodo,
+                   Alcance (+ MapaTocantins), Artigos, FAQ (+ FaqItem),
+                   Localizacao, CtaFinal
+  pages/           Home (one-page v2), Artigo (/artigos/:slug)
+  App.tsx          Rotas: / (Home) e /artigos/:slug (Artigo)
+  main.tsx         Entrada React (BrowserRouter + StrictMode)
+  index.css        Tokens (:root), base, keyframes, utilitários, responsivo
+public/
+  _redirects       SPA fallback do Cloudflare (/* /index.html 200)
+  favicon.svg, apple-touch-icon.svg, og-image.jpg, og-image.svg
 ```
+
+### Tokens de cor (contraste)
+
+Definidos em `:root` (em [`src/index.css`](src/index.css)) e espelhados no [`tailwind.config.js`](tailwind.config.js):
+`--gold #9E6302` (cor-mãe, **decorativa**: filetes, bordas, números/ícones grandes, scrollbar) e `--gold-bright #C99753` (caramelo, **texto dourado pequeno** — eyebrows, labels, categorias, links — e acentos). Em fundo creme: `--gold-ink` (numerais) e `--caramel-ink` (apoio). A regra existe por acessibilidade: o dourado escuro sobre charcoal não tem contraste suficiente para texto pequeno.
+
+### Roteamento e âncoras
+
+A home é uma página só (`/`) com âncoras (`#atuacao`, `#para-quem`, `#obrigacoes`, …). A página de artigo vive em `/artigos/:slug`. Os links da navbar/rodapé são _route-aware_ ([`anchorHref.ts`](src/lib/anchorHref.ts)): na home saltam instantaneamente para a âncora; a partir de um artigo, navegam para `/#secao` e a Home rola até a âncora após montar. O deep-link/refresh de `/artigos/:slug` depende do `_redirects` (abaixo).
 
 ### Ponto único de contato
 
-O número do WhatsApp e demais canais ficam centralizados em [`src/data/contato.ts`](src/data/contato.ts) (`https://wa.me/556399661444`).
+WhatsApp e demais canais centralizados em [`src/data/contato.ts`](src/data/contato.ts) (`https://wa.me/556399661444`), com o helper `waLink(texto)` para CTAs com mensagem pré-preenchida.
 
 ### Acessibilidade e movimento
 
-Reveals, contadores, parallax e o marquee respeitam `prefers-reduced-motion` (desativados quando o usuário pede movimento reduzido). Navegação com âncoras e rolagem suave; FAQ é um accordion acessível (`button` + `aria-expanded`).
+Reveals, contadores, parallax, marquee e as animações do mapa do Tocantins (pulso de Palmas, linhas tracejadas) respeitam `prefers-reduced-motion`. FAQ é accordion acessível (`button` + `aria-expanded`); o `<MapaTocantins />` tem `role="img"` + `aria-label`. SEO da rota de artigo é dinâmico via [`useDocumentMeta`](src/hooks/useDocumentMeta.ts) (`title`, `description`, `canonical`, Open Graph), restaurando os valores institucionais ao voltar para a home.
 
 ## Geração do OG image
 
@@ -62,6 +77,8 @@ npm run gen:og
 ```
 
 ## Deploy no Cloudflare Pages
+
+O `public/_redirects` (`/* /index.html 200`) é copiado para `dist/` no build e faz o **SPA fallback** — sem ele, abrir/atualizar `/artigos/:slug` direto retorna 404.
 
 ### Via dashboard (Git)
 
@@ -84,11 +101,11 @@ wrangler pages deploy dist --project-name infinite-contabil
 
 ## Pendências após o deploy
 
-- **URL de produção** configurada como `https://infinite-contabil.pages.dev` em [`index.html`](index.html) (canonical, `og:url`, `og:image`, `twitter:image`). Ao migrar para o domínio definitivo (ex.: `infinitecontabil.com.br`), atualizar esses quatro pontos.
-- **Validar com o cliente** os números da seção _Em números_, o endereço completo e o horário de atendimento (marcados com `// PLACEHOLDER`/`// TODO` em `src/data/`).
-- Substituir o **retrato do contador** e o **depoimento** ilustrativos pelos oficiais.
+- **URL de produção** configurada como `https://infinite-contabil.pages.dev` em [`index.html`](index.html) (canonical, `og:url`, `og:image`, `twitter:image`) e nos canonicais de artigo. Ao migrar para o domínio definitivo (ex.: `infinitecontabil.com.br`), atualizar esses pontos.
+- **Validar com o cliente**: endereço completo e horário de atendimento (placeholder em [`src/data/contato.ts`](src/data/contato.ts)); os depoimentos e o retrato do contador (ilustrativos).
+- **Artigos**: `mei-ou-me-quando-migrar` está completo; `equiparacao-hospitalar` e `itr-2026` entram com blocos "em breve" — popular na rotina editorial mensal em [`src/data/artigos.ts`](src/data/artigos.ts).
 
-> As 2 vulnerabilidades reportadas por `npm audit` referem-se ao servidor de desenvolvimento do Vite/esbuild e **não afetam** a saída estática publicada.
+> As vulnerabilidades reportadas por `npm audit` referem-se ao servidor de desenvolvimento (Vite/esbuild) e **não afetam** a saída estática publicada.
 
 ---
 

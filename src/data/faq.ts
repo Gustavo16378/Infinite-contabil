@@ -1,4 +1,4 @@
-// FAQ (seção 08) — accordion acessível.
+// FAQ (seção FAQ) — accordion acessível. Conteúdo v2 (protótipo).
 
 export interface FaqItem {
   question: string;
@@ -6,37 +6,41 @@ export interface FaqItem {
 }
 
 export const FAQ_HEADING = {
-  eyebrow: 'Perguntas frequentes',
-  title: 'O que todo cliente pergunta',
+  eyebrow: 'FAQ',
+  title: 'Perguntas frequentes.',
   helper: 'Não encontrou a sua dúvida? A resposta está a uma mensagem de distância.',
   cta: 'Perguntar no WhatsApp →',
 } as const;
 
 export const FAQ: FaqItem[] = [
   {
-    question: 'Quanto custa o honorário mensal?',
-    // Resposta neutra: sem valores; depende do porte/regime, convite ao diagnóstico.
+    question: 'Como funcionam os honorários?',
     answer:
-      'Depende do porte, do regime tributário e do volume de movimentação. Após um diagnóstico inicial, apresentamos uma proposta fechada — sem surpresa no boleto.',
+      'Variam com o regime tributário, o volume de notas e a existência de folha de pagamento. Depois de um diagnóstico inicial — sem custo — você recebe uma proposta fechada, sem surpresa no boleto.',
   },
   {
-    question: 'Atendem produtor rural?',
+    question: 'Trocar de contador dá trabalho?',
     answer:
-      'Sim — pessoa física e jurídica: ITR, LCDPR, folha rural e o enquadramento correto para a sua operação.',
+      'Para você, quase nenhum. Com uma procuração, assumimos a comunicação com o escritório anterior, a transferência de arquivos e certificados, e você acompanha tudo pelo WhatsApp.',
   },
   {
-    question: 'Fazem perícia para processos judiciais?',
+    question: 'Vocês atendem fora de Palmas?',
     answer:
-      'Sim. Atuamos como perito do juízo e como assistente técnico das partes, com laudos e cálculos fundamentados.',
+      'Sim. O atendimento é digital de ponta a ponta quando você preferir, para todo o Tocantins e demais estados — com a mesma rotina de prazos, relatórios e reuniões.',
   },
   {
-    question: 'Como funciona a troca de contador?',
+    question: 'Quais documentos preciso para começar?',
     answer:
-      'Mais simples do que parece: cuidamos da comunicação com o escritório anterior e da migração completa dos documentos. A sua rotina não para.',
+      'Documentos dos sócios, contrato social (se a empresa já existir), últimas guias e declarações. Enviamos um checklist objetivo no primeiro contato.',
   },
   {
-    question: 'Atendem fora de Palmas?',
+    question: 'Como funciona a perícia contábil?',
     answer:
-      'Sim. Presencial em Palmas–TO e remoto para todo o Brasil — com a mesma rotina, os mesmos prazos e o mesmo contador.',
+      'Atuamos como perito ou assistente técnico: análise dos autos, cálculos trabalhistas e cíveis, laudos e pareceres — com os prazos processuais acompanhados de perto.',
+  },
+  {
+    question: 'Em quanto tempo abro minha empresa?',
+    answer:
+      'Em Palmas, o processo completo — viabilidade, registro e alvarás — costuma sair em poucos dias úteis, a depender dos órgãos envolvidos. Conduzimos todas as etapas.',
   },
 ];

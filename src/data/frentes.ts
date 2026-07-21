@@ -1,83 +1,100 @@
-// Frentes de atuação (seção 03) — 4 painéis alternados.
+// Frentes de atuação (seção #atuacao) — 4 painéis full-bleed alternados.
+// Ordem editorial: Empresarial (I) → Clínicas (II) → Perícia (III) → Rural (IV).
 
-export const FRENTES_HEADING = {
-  eyebrow: 'Frentes de atuação',
-  title: ['Quatro frentes.', 'O mesmo rigor.'],
-  intro:
-    'Cada área exige um conhecimento próprio — todas recebem o mesmo padrão: método, fundamentação técnica e prazo cumprido.',
-} as const;
+import { waLink } from './contato';
+import { IMAGENS } from './imagens';
+
+export interface FrenteCta {
+  /** Rótulo do micro-CTA (com a seta do protótipo). */
+  label: string;
+  /** WhatsApp com mensagem pré-preenchida (waLink). */
+  href: string;
+}
 
 export interface Frente {
-  /** Numeração editorial (outline gigante). */
+  /** Numeral romano editorial ('I'..'IV'). */
   number: string;
+  /** Início do título serifado. */
   title: string;
+  /** Trecho final enfatizado (<em>) do título. */
+  titleEm: string;
   description: string;
-  items: string[];
+  /** Três entregas por frente (marcadas com losango). */
+  entregas: string[];
   image: string;
   imageAlt: string;
-  /** Lado da imagem no desktop — alterna esquerda/direita. */
+  /** Lado da imagem no desktop — alterna esquerda/direita (row-reverse). */
   imageSide: 'left' | 'right';
+  cta: FrenteCta;
 }
 
 export const FRENTES: Frente[] = [
   {
-    number: '01',
-    title: 'Perícias e Cálculos',
+    number: 'I',
+    title: 'Contabilidade',
+    titleEm: 'Empresarial',
     description:
-      'Perícia contábil, cálculos judiciais e revisionais elaborados com fundamentação técnica. Laudos claros, que sustentam decisões — e resistem a contestação.',
-    items: [
-      'Perícia contábil judicial e extrajudicial',
-      'Cálculos trabalhistas, cíveis e de liquidação',
-      'Revisionais de financiamentos e contratos',
-    ],
-    image:
-      'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=1600&auto=format&fit=crop',
-    imageAlt: 'Documentos e caneta sobre mesa de trabalho',
+      'Abertura de empresas, enquadramento no Simples Nacional ou Lucro Presumido, folha de pagamento e planejamento tributário. A rotina fiscal conduzida com método — e lida com você, número a número.',
+    entregas: ['Abertura e legalização', 'Folha e pró-labore', 'Planejamento tributário'],
+    image: IMAGENS.empresarial,
+    imageAlt: 'Escritório corporativo',
     imageSide: 'left',
+    cta: {
+      label: 'Falar sobre contabilidade empresarial →',
+      href: waLink('Olá! Vim pelo site e quero falar sobre contabilidade empresarial.'),
+    },
   },
   {
-    number: '02',
-    title: 'Contabilidade Empresarial',
+    number: 'II',
+    title: 'Clínicas Médicas',
+    titleEm: 'e Saúde',
     description:
-      'Rotina fiscal, folha de pagamento e planejamento tributário conduzidos como devem ser: sem atraso, sem surpresa, sem retrabalho.',
-    items: [
-      'Abertura, rotina fiscal e obrigações acessórias',
-      'Folha de pagamento e pró-labore',
-      'Planejamento e escolha de regime tributário',
+      'Contabilidade especializada para clínicas, consultórios e profissionais de saúde. Equiparação hospitalar, tributação de PJ médica e estruturação societária — para quem não pode perder tempo, nem margem.',
+    entregas: [
+      'PJ médica e equiparação hospitalar',
+      'Tributação de serviços de saúde',
+      'Rotina fiscal da clínica',
     ],
-    image:
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1600&auto=format&fit=crop',
-    imageAlt: 'Escritório corporativo em tons sóbrios',
+    image: IMAGENS.clinicas,
+    imageAlt: 'Ambiente clínico',
     imageSide: 'right',
+    cta: {
+      label: 'Falar sobre clínicas e saúde →',
+      href: waLink('Olá! Vim pelo site e quero falar sobre contabilidade para clínicas e saúde.'),
+    },
   },
   {
-    number: '03',
-    title: 'Contabilidade Rural',
+    number: 'III',
+    title: 'Perícia Contábil',
+    titleEm: 'e Cálculos',
     description:
-      'Do produtor pessoa física à operação estruturada: o enquadramento correto e as obrigações em dia para quem vive do campo.',
-    items: [
-      'Livro Caixa Digital do Produtor Rural (LCDPR)',
-      'ITR e declarações do produtor',
-      'Gestão fiscal da atividade rural, PF e PJ',
+      'Assistência técnica em processos judiciais, cálculos trabalhistas e cíveis, laudos e pareceres. O rigor da linguagem jurídica com a precisão do número — uma frente rara no mercado do Tocantins.',
+    entregas: [
+      'Laudos e pareceres técnicos',
+      'Cálculos trabalhistas e cíveis',
+      'Assistência técnica em juízo',
     ],
-    image:
-      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1600&auto=format&fit=crop',
-    imageAlt: 'Campo rural ao entardecer',
+    image: IMAGENS.pericia,
+    imageAlt: 'Estátua da Justiça',
     imageSide: 'left',
+    cta: {
+      label: 'Falar sobre perícia contábil →',
+      href: waLink('Olá! Vim pelo site e quero falar sobre perícia contábil e cálculos.'),
+    },
   },
   {
-    number: '04',
-    title: 'Clínicas e Saúde',
+    number: 'IV',
+    title: 'Contabilidade',
+    titleEm: 'Rural',
     description:
-      'Contabilidade para médicos, clínicas e laboratórios — incluindo equiparação hospitalar, que pode redefinir a carga tributária da sua operação.',
-    items: [
-      'Equiparação hospitalar para clínicas',
-      'PJ médica, carnê-leão e livro-caixa',
-      'Folha e obrigações da equipe da clínica',
-    ],
-    image:
-      'https://images.unsplash.com/photo-1538108149393-fbbd81895907?q=80&w=1600&auto=format&fit=crop',
-    imageAlt: 'Corredor de clínica de saúde',
+      'Produtor rural pessoa física e jurídica, ITR, LCDPR e planejamento tributário do agronegócio. A fazenda tratada com a mesma disciplina de uma empresa — porque é uma.',
+    entregas: ['ITR e LCDPR', 'Produtor PF e PJ', 'Planejamento fiscal da safra'],
+    image: IMAGENS.rural,
+    imageAlt: 'Campo ao entardecer',
     imageSide: 'right',
+    cta: {
+      label: 'Falar sobre contabilidade rural →',
+      href: waLink('Olá! Vim pelo site e quero falar sobre contabilidade rural.'),
+    },
   },
 ];

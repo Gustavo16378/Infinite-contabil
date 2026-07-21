@@ -1,7 +1,7 @@
-// Método (seção 07) — como o escritório trabalha.
+// Método (seção 09) — como a Infinite trabalha, em quatro passos.
 
 export interface MetodoPasso {
-  /** Rótulo mono (ex.: "01 — DIAGNÓSTICO"). */
+  /** Numeral romano do passo (I, II, III, IV). */
   step: string;
   title: string;
   description: string;
@@ -9,26 +9,32 @@ export interface MetodoPasso {
 
 export const METODO_HEADING = {
   eyebrow: 'Método',
-  title: 'Como trabalhamos',
+  title: 'Como a Infinite trabalha.',
 } as const;
 
 export const METODO: MetodoPasso[] = [
   {
-    step: '01 — DIAGNÓSTICO',
-    title: 'Leitura completa da sua situação',
+    step: 'I',
+    title: 'Diagnóstico',
     description:
-      'Fiscal, societária e patrimonial. Antes de mover qualquer peça, entendemos o tabuleiro inteiro.',
+      'Leitura completa da operação: regime, tributos, riscos e o que já foi pago a mais.',
   },
   {
-    step: '02 — ORGANIZAÇÃO',
-    title: 'Cada documento no lugar',
+    step: 'II',
+    title: 'Estruturação',
     description:
-      'Rotinas, regimes e obrigações estruturados. Cada prazo sob controle, cada escolha fundamentada.',
+      'Enquadramento, societário e processos desenhados para a realidade do negócio.',
   },
   {
-    step: '03 — ACOMPANHAMENTO',
-    title: 'Ao seu lado, mês após mês',
+    step: 'III',
+    title: 'Rotina e conformidade',
     description:
-      'Contabilidade não termina na entrega. Seguimos acompanhando, com o rigor do primeiro dia.',
+      'Obrigações, folha e prazos sob controle — sem multa, sem surpresa.',
+  },
+  {
+    step: 'IV',
+    title: 'Acompanhamento estratégico',
+    description:
+      'Os números lidos com o empresário, todo mês, para decidir com base neles.',
   },
 ];

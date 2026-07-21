@@ -1,12 +1,34 @@
-// Depoimento (seção 06). Conteúdo ilustrativo.
+// Depoimentos (seção 07). Conteúdo real conforme protótipo.
 
-// TODO: substituir por depoimento real autorizado pelo cliente.
-export const DEPOIMENTO = {
-  quote:
-    'A Infinite assumiu nossa contabilidade no meio de uma fiscalização. Em poucas semanas, o que era urgência virou rotina organizada — e nunca mais perdemos um prazo.',
-  author: 'Cliente · Empresarial',
-  disclaimer: '* depoimento ilustrativo — a validar',
-  // Textura de apoio ao fundo (aria-hidden).
-  backgroundImage:
-    'https://images.unsplash.com/photo-1550684376-efcbd6e3f031?q=80&w=1920&auto=format&fit=crop',
+export interface Depoimento {
+  quote: string;
+  author: string;
+  role: string;
+}
+
+export const DEPOIMENTOS: Depoimento[] = [
+  {
+    quote:
+      'A Infinite reorganizou o regime tributário da nossa rede e o resultado apareceu no caixa ainda no primeiro trimestre.',
+    author: 'Rodrigo M.',
+    role: 'Sócio de rede varejista · Palmas',
+  },
+  {
+    quote:
+      'Sair da pessoa física para a PJ com equiparação hospitalar mudou o patamar da clínica. Condução impecável.',
+    author: 'Dra. Camila R.',
+    role: 'Clínica de diagnóstico por imagem',
+  },
+  {
+    quote:
+      'Do ITR ao LCDPR, é a primeira vez que sinto a fazenda tratada como empresa.',
+    author: 'João P.',
+    role: 'Produtor rural · Região de Palmas',
+  },
+];
+
+export const DEPOIMENTOS_HEADING = {
+  eyebrow: 'Depoimentos',
+  title: 'O que dizem',
+  titleAccent: 'clientes',
 } as const;

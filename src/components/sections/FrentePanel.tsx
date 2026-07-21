@@ -1,105 +1,150 @@
+import { useState } from 'react';
 import { Diamond } from '../ui/Diamond';
 import type { Frente } from '../../data/frentes';
 
 interface FrentePanelProps {
   frente: Frente;
-  /** Fecha a lista com borda inferior (último painel). */
-  last?: boolean;
 }
 
-// Um painel de frente de atuação: imagem com parallax sutil + numeração
-// editorial em outline + título serifado + subserviços. Alterna lados.
-export function FrentePanel({ frente, last = false }: FrentePanelProps) {
+// Um painel de frente de atuação: full-bleed, imagem (parallax + duotone quente)
+// de um lado, texto editorial do outro. Alterna lados via row-reverse.
+export function FrentePanel({ frente }: FrentePanelProps) {
   const imageRight = frente.imageSide === 'right';
-  const gradient = imageRight
-    ? 'linear-gradient(160deg, rgba(28,27,26,.12) 0%, rgba(28,27,26,.5) 100%)'
-    : 'linear-gradient(200deg, rgba(28,27,26,.12) 0%, rgba(28,27,26,.5) 100%)';
+  const [ctaHover, setCtaHover] = useState(false);
 
   return (
     <article
-      data-collapse=""
-      className="mx-auto grid items-center"
+      data-stack=""
       style={{
-        maxWidth: 1360,
-        padding: '0 clamp(20px, 4vw, 48px)',
-        gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
-        gap: 'clamp(32px, 5vw, 88px)',
-        borderTop: '1px solid rgba(174,131,64,.2)',
-        borderBottom: last ? '1px solid rgba(174,131,64,.2)' : undefined,
+        display: 'flex',
+        flexDirection: imageRight ? 'row-reverse' : 'row',
+        minHeight: '72vh',
+        background: imageRight ? '#232120' : '#1C1B1A',
       }}
     >
       <div
-        data-reveal="0"
-        className="relative overflow-hidden"
         style={{
-          borderRadius: 2,
-          height: 'clamp(340px, 70vh, 760px)',
-          margin: 'clamp(40px, 5vw, 72px) 0',
-          gridColumn: imageRight ? 2 : undefined,
-          gridRow: imageRight ? 1 : undefined,
+          position: 'relative',
+          overflow: 'hidden',
+          flex: '1 1 52%',
+          minHeight: 'clamp(300px, 46vh, 520px)',
         }}
       >
-        <div data-parallax="" style={{ position: 'absolute', left: 0, right: 0, top: '-8%', height: '116%' }}>
-          <img src={frente.image} alt={frente.imageAlt} loading="lazy" className="frente-img" />
-        </div>
-        <div className="absolute inset-0" style={{ background: gradient, pointerEvents: 'none' }} />
+        <img
+          data-parallax=""
+          className="frente-img"
+          src={frente.image}
+          alt={frente.imageAlt}
+          loading="lazy"
+          decoding="async"
+          style={{
+            position: 'absolute',
+            left: 0,
+            top: '-9%',
+            width: '100%',
+            height: '118%',
+            willChange: 'transform',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'linear-gradient(210deg, rgba(201,151,83,.13), transparent 42%), rgba(28,27,26,.5)',
+          }}
+        />
       </div>
 
       <div
-        data-reveal="120"
-        className="relative"
         style={{
-          padding: 'clamp(20px, 3vw, 48px) 0 clamp(48px, 5vw, 72px)',
-          gridColumn: imageRight ? 1 : undefined,
-          gridRow: imageRight ? 1 : undefined,
+          flex: '1 1 48%',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          padding: 'clamp(52px, 7vw, 110px) clamp(24px, 5vw, 90px)',
         }}
       >
-        <span
-          aria-hidden="true"
-          className="absolute font-serif"
-          style={{
-            top: 'clamp(-18px, -1vw, -10px)',
-            left: -8,
-            fontWeight: 300,
-            fontSize: 'clamp(120px, 14vw, 200px)',
-            lineHeight: 1,
-            color: 'transparent',
-            WebkitTextStroke: '1px rgba(174,131,64,.32)',
-            userSelect: 'none',
-            pointerEvents: 'none',
-          }}
-        >
-          {frente.number}
-        </span>
-        <div className="relative" style={{ paddingTop: 'clamp(96px, 10vw, 150px)' }}>
-          <h3
-            className="m-0 font-serif"
-            style={{ fontWeight: 400, fontSize: 'clamp(32px, 3.8vw, 54px)', lineHeight: 1.08 }}
-          >
-            {frente.title}
-          </h3>
-          <p
+        <div data-reveal="" style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <span style={{ width: 44, height: 1, background: 'var(--gold)' }} />
+          <span
+            className="font-serif"
             style={{
-              margin: '20px 0 0',
-              fontSize: 15,
-              lineHeight: 1.78,
-              color: 'rgba(242,239,233,.68)',
-              maxWidth: '50ch',
+              fontStyle: 'italic',
+              fontSize: 17,
+              letterSpacing: '.24em',
+              color: 'var(--gold-bright)',
             }}
           >
-            {frente.description}
-          </p>
-          <div className="flex flex-col" style={{ margin: '28px 0 0', gap: 14 }}>
-            {frente.items.map((item) => (
-              <div key={item} className="flex items-start" style={{ gap: 14 }}>
-                <Diamond size={7} style={{ marginTop: 7 }} />
-                <span style={{ fontSize: 14.5, lineHeight: 1.6, color: 'rgba(242,239,233,.72)' }}>
-                  {item}
-                </span>
-              </div>
-            ))}
-          </div>
+            {frente.number}
+          </span>
         </div>
+
+        <h3
+          data-reveal="80"
+          className="font-serif"
+          style={{
+            margin: '22px 0 0',
+            fontWeight: 340,
+            fontSize: 'clamp(1.9rem, 3.4vw, 3.1rem)',
+            lineHeight: 1.12,
+            letterSpacing: '-.015em',
+          }}
+        >
+          {frente.title} <em>{frente.titleEm}</em>
+        </h3>
+
+        <p
+          data-reveal="150"
+          style={{
+            margin: '22px 0 0',
+            fontSize: 15.5,
+            lineHeight: 1.75,
+            color: 'rgba(242,239,233,.68)',
+            maxWidth: '50ch',
+          }}
+        >
+          {frente.description}
+        </p>
+
+        <div
+          data-reveal="190"
+          style={{ margin: '28px 0 0', display: 'flex', flexDirection: 'column', gap: 14 }}
+        >
+          {frente.entregas.map((entrega) => (
+            <span key={entrega} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <Diamond size={6} color="var(--gold)" filled />
+              <span style={{ fontSize: 13.5, color: 'rgba(242,239,233,.85)' }}>{entrega}</span>
+            </span>
+          ))}
+        </div>
+
+        <a
+          data-reveal="220"
+          href={frente.cta.href}
+          target="_blank"
+          rel="noopener"
+          onMouseEnter={() => setCtaHover(true)}
+          onMouseLeave={() => setCtaHover(false)}
+          onFocus={() => setCtaHover(true)}
+          onBlur={() => setCtaHover(false)}
+          style={{
+            margin: '34px 0 0',
+            alignSelf: 'flex-start',
+            fontSize: 11.5,
+            letterSpacing: '.2em',
+            textTransform: 'uppercase',
+            color: 'var(--gold-bright)',
+            paddingBottom: 7,
+            borderBottom: `1px solid ${
+              ctaHover ? 'var(--gold-bright)' : 'color-mix(in srgb, var(--gold) 30%, transparent)'
+            }`,
+            transition: 'border-color .25s ease',
+          }}
+        >
+          {frente.cta.label}
+        </a>
       </div>
     </article>
   );

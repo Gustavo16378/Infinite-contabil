@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 import { Logo } from '../ui/Logo';
 import { MobileMenu } from './MobileMenu';
 import { useScrollDirection } from '../../hooks/useScrollDirection';
+import { useAnchorNav } from '../../lib/anchorHref';
 import { NAV_LINKS } from '../../data/site';
 import { WHATSAPP_URL } from '../../data/contato';
 
@@ -22,6 +23,7 @@ const barBase: CSSProperties = {
 
 export function Navbar() {
   const { direction, y } = useScrollDirection();
+  const { anchorProps, homeProps } = useAnchorNav();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const scrolled = y > 24;
@@ -34,7 +36,7 @@ export function Navbar() {
         backgroundColor: 'rgba(28,27,26,0)',
         backdropFilter: 'blur(0px)',
         WebkitBackdropFilter: 'blur(0px)',
-        borderBottomColor: 'rgba(174,131,64,0)',
+        borderBottomColor: 'rgba(158,99,2,0)',
       }
     : {
         zIndex: 10000,
@@ -42,7 +44,7 @@ export function Navbar() {
         backgroundColor: scrolled ? 'rgba(28,27,26,0.82)' : 'rgba(28,27,26,0)',
         backdropFilter: scrolled ? 'blur(14px)' : 'blur(0px)',
         WebkitBackdropFilter: scrolled ? 'blur(14px)' : 'blur(0px)',
-        borderBottomColor: scrolled ? 'rgba(174,131,64,0.25)' : 'rgba(174,131,64,0)',
+        borderBottomColor: scrolled ? 'rgba(158,99,2,0.25)' : 'rgba(158,99,2,0)',
       };
 
   return (
@@ -56,7 +58,7 @@ export function Navbar() {
           className="mx-auto flex items-center justify-between"
           style={{ maxWidth: 1360, padding: '0 clamp(20px, 4vw, 48px)', height: 78, gap: 24 }}
         >
-          <a href="#inicio" aria-label="Infinite Contábil — início">
+          <a {...homeProps()} aria-label="Infinite Contábil — início">
             <Logo variant="nav" />
           </a>
 
@@ -64,7 +66,7 @@ export function Navbar() {
             {desktopLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                {...anchorProps(link.href)}
                 className="nav-link"
                 style={{ fontSize: 11.5, fontWeight: 500, letterSpacing: '0.14em', textTransform: 'uppercase' }}
               >
@@ -96,7 +98,7 @@ export function Navbar() {
               style={{ ...barBase, background: '#F2EFE9', transform: menuOpen ? 'translateY(4.25px) rotate(45deg)' : 'none' }}
             />
             <span
-              style={{ ...barBase, background: '#AE8340', transform: menuOpen ? 'translateY(-4.25px) rotate(-45deg)' : 'none' }}
+              style={{ ...barBase, background: '#9E6302', transform: menuOpen ? 'translateY(-4.25px) rotate(-45deg)' : 'none' }}
             />
           </button>
         </div>

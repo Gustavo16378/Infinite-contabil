@@ -5,6 +5,12 @@
 export const WHATSAPP_NUMBER = '556399661444';
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
+// Link de WhatsApp com mensagem pré-preenchida — para CTAs por frente/seção/artigo.
+// Deriva do número base; não altera WHATSAPP_NUMBER/URL (fonte única intocável).
+export function waLink(text: string): string {
+  return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
+}
+
 export const INSTAGRAM_HANDLE = '@infinitecontabilto';
 export const INSTAGRAM_URL = 'https://www.instagram.com/infinitecontabilto';
 

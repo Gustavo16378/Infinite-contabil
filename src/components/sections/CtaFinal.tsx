@@ -1,65 +1,97 @@
-import { SectionCorner } from '../ui/SectionCorner';
-import { InfinityMark } from '../ui/InfinityMark';
 import { GoldButton } from '../ui/GoldButton';
 import { CTA } from '../../data/cta';
-import { WHATSAPP_URL } from '../../data/contato';
+import { WHATSAPP_NUMBER, waLink } from '../../data/contato';
 
-// Seção 10 — CTA final. Símbolo infinito dourado ao fundo, convite ao WhatsApp.
-// É a âncora #contato.
+// Seção 13 — CTA final. Fundo escuro com imagem full-bleed, overlay radial âmbar
+// + gradiente vertical charcoal. Convite centralizado ao WhatsApp. Âncora #contato.
 export function CtaFinal() {
   return (
     <section
       id="contato"
       className="relative overflow-hidden"
-      style={{ background: '#1C1B1A', padding: 'clamp(120px, 16vw, 200px) 0', scrollMarginTop: 78 }}
+      style={{ background: '#1C1B1A', textAlign: 'center', scrollMarginTop: 78 }}
     >
       <img
         src={CTA.backgroundImage}
         alt=""
         loading="lazy"
-        aria-hidden="true"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover"
-        style={{ filter: 'grayscale(60%) brightness(.6)' }}
+        style={{ filter: 'saturate(.65) brightness(.8)' }}
       />
-      <div className="absolute inset-0" style={{ background: 'rgba(28,27,26,.93)' }} />
-      <InfinityMark
-        strokeColor="rgba(174,131,64,.3)"
-        style={{ top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 'min(84vw, 780px)', opacity: 0.55 }}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(760px 460px at 82% 6%,rgba(201,151,83,.12),transparent 60%),linear-gradient(180deg,rgba(28,27,26,.95),rgba(28,27,26,.78) 50%,rgba(28,27,26,.95))',
+        }}
       />
 
       <div
-        data-reveal="0"
-        className="relative mx-auto text-center"
-        style={{ maxWidth: 920, padding: '0 clamp(20px, 4vw, 48px)' }}
+        className="relative mx-auto"
+        style={{ maxWidth: 920, padding: 'clamp(110px, 17vh, 190px) clamp(20px, 6vw, 72px)' }}
       >
-        <SectionCorner label="10 — CONTATO" top={-60} />
-        <p
-          className="m-0 font-mono font-medium uppercase text-gold"
-          style={{ fontSize: 11, letterSpacing: '0.34em' }}
+        <div
+          data-reveal=""
+          className="flex items-center justify-center"
+          style={{ gap: 16 }}
         >
-          {CTA.eyebrow}
-        </p>
+          <span style={{ width: 36, height: 1, background: 'var(--gold)' }} />
+          <span
+            className="uppercase"
+            style={{ fontSize: 11.5, letterSpacing: '.3em', color: 'rgba(242,239,233,.65)' }}
+          >
+            {CTA.eyebrow}
+          </span>
+          <span style={{ width: 36, height: 1, background: 'var(--gold)' }} />
+        </div>
+
         <h2
+          data-reveal="90"
           className="font-serif"
-          style={{ margin: '26px 0 0', fontWeight: 300, fontSize: 'clamp(40px, 5.8vw, 84px)', lineHeight: 1.02, textWrap: 'pretty' }}
+          style={{
+            marginTop: 30,
+            fontWeight: 320,
+            fontSize: 'clamp(2.5rem, 6vw, 4.9rem)',
+            lineHeight: 1.05,
+            letterSpacing: '-.02em',
+          }}
         >
-          {CTA.title}{' '}
-          <em style={{ fontStyle: 'italic', color: '#AE8340' }}>{CTA.titleAccent}</em>
+          {CTA.titleBefore}
+          <em style={{ fontStyle: 'italic' }}>{CTA.titleAccent}</em>
+          {CTA.titleAfter}
         </h2>
-        <p style={{ margin: '26px 0 0', fontSize: 'clamp(15px, 1.4vw, 17px)', lineHeight: 1.7, color: 'rgba(242,239,233,.68)' }}>
-          {CTA.subtitle}
-        </p>
-        <div className="flex justify-center" style={{ margin: '44px 0 0' }}>
-          <GoldButton href={WHATSAPP_URL} padding="19px 46px">
+
+        <div
+          data-reveal="180"
+          className="flex flex-col items-center"
+          style={{ marginTop: 44, gap: 22 }}
+        >
+          <GoldButton
+            href={waLink(CTA.whatsappMessage)}
+            variant="caramelo"
+            padding="21px 46px"
+            style={{ letterSpacing: '.2em' }}
+          >
             {CTA.button}
           </GoldButton>
+          <span
+            className="uppercase"
+            style={{ fontSize: 11, letterSpacing: '.22em', color: 'rgba(242,239,233,.55)' }}
+          >
+            {CTA.noteLabel}{' '}
+            <a
+              href={`tel:+${WHATSAPP_NUMBER}`}
+              style={{
+                color: 'rgba(242,239,233,.8)',
+                borderBottom: '1px solid color-mix(in srgb,var(--gold) 40%,transparent)',
+              }}
+            >
+              {CTA.phoneDisplay}
+            </a>
+          </span>
         </div>
-        <p
-          className="font-mono uppercase"
-          style={{ margin: '22px 0 0', fontSize: 10, letterSpacing: '.22em', color: 'rgba(242,239,233,.45)' }}
-        >
-          {CTA.note}
-        </p>
       </div>
     </section>
   );

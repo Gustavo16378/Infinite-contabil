@@ -1,5 +1,6 @@
 import { Logo } from '../ui/Logo';
 import { InfinityMark } from '../ui/InfinityMark';
+import { useAnchorNav } from '../../lib/anchorHref';
 import { NAV_LINKS, SITE } from '../../data/site';
 import { WHATSAPP_URL, INSTAGRAM_URL, INSTAGRAM_HANDLE } from '../../data/contato';
 
@@ -13,18 +14,19 @@ const columnLabel: React.CSSProperties = {
   fontWeight: 500,
   letterSpacing: '0.28em',
   textTransform: 'uppercase',
-  color: 'rgba(174,131,64,.9)',
+  color: 'var(--gold-bright)',
 };
 
 export function Footer() {
+  const { anchorProps, homeProps } = useAnchorNav();
   return (
     <footer
       data-screen-label="Footer"
       className="relative overflow-hidden"
-      style={{ background: '#171615', borderTop: '1px solid rgba(174,131,64,.22)' }}
+      style={{ background: '#171615', borderTop: '1px solid rgba(158,99,2,.22)' }}
     >
       <InfinityMark
-        strokeColor="rgba(174,131,64,.28)"
+        strokeColor="rgba(158,99,2,.28)"
         style={{ bottom: '-52%', left: '50%', transform: 'translateX(-50%)', width: 'min(150%, 1700px)', opacity: 0.4, pointerEvents: 'none' }}
       />
 
@@ -39,7 +41,9 @@ export function Footer() {
         }}
       >
         <div>
-          <Logo variant="footer" />
+          <a {...homeProps()} aria-label="Infinite Contábil — início" style={{ display: 'inline-flex' }}>
+            <Logo variant="footer" />
+          </a>
           <p style={{ margin: '20px 0 0', fontSize: 13, lineHeight: 1.7, color: 'rgba(242,239,233,.5)', maxWidth: '34ch' }}>
             Escritório de contabilidade em {SITE.location.replace(' — ', '–')}. {SITE.accountant}, contador
             responsável — {SITE.crc}.
@@ -47,18 +51,18 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col" style={{ gap: 14 }}>
-          <p className="font-mono" style={columnLabel}>
+          <p className="font-sans" style={columnLabel}>
             Navegação
           </p>
           {FOOTER_NAV.map((link) => (
-            <a key={link.href} href={link.href} className="footer-link" style={{ fontSize: 14 }}>
-              {link.label}
+            <a key={link.href} {...anchorProps(link.href)} className="footer-link" style={{ fontSize: 14 }}>
+              {link.footerLabel ?? link.label}
             </a>
           ))}
         </div>
 
         <div className="flex flex-col" style={{ gap: 14 }}>
-          <p className="font-mono" style={columnLabel}>
+          <p className="font-sans" style={columnLabel}>
             Contato
           </p>
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="footer-link" style={{ fontSize: 14 }}>

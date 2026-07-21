@@ -4,6 +4,7 @@ import { GoldButton } from '../ui/GoldButton';
 import { NAV_LINKS, SITE } from '../../data/site';
 import { WHATSAPP_URL } from '../../data/contato';
 import { scrollToAnchor } from '../../lib/scroll';
+import { useAnchorNav } from '../../lib/anchorHref';
 
 interface MobileMenuProps {
   open: boolean;
@@ -17,6 +18,7 @@ const EXIT_MS = 460;
 // por cima) — estilos inline conforme o kit obrigatório. Scroll lock iOS:
 // position:fixed + top:-scrollY no body (nunca overflow:hidden).
 export function MobileMenu({ open, onClose }: MobileMenuProps) {
+  const { isHome, navigate } = useAnchorNav();
   // Mantém o painel montado durante a animação de saída.
   const [active, setActive] = useState(open);
 
@@ -66,9 +68,14 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
   const handleLink = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     event.preventDefault();
     onClose();
-    // Aguarda o scroll-lock ser liberado e então salta instantaneamente
-    // (sem rolagem suave) para a seção.
-    window.setTimeout(() => scrollToAnchor(href), 80);
+    if (isHome) {
+      // Aguarda o scroll-lock ser liberado e então salta instantaneamente
+      // (sem rolagem suave) para a seção.
+      window.setTimeout(() => scrollToAnchor(href), 80);
+    } else {
+      // Fora da home: navega para /#secao; o efeito de hash da Home rola após montar.
+      navigate(`/${href}`);
+    }
   };
 
   return createPortal(
@@ -122,9 +129,9 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                 href={link.href}
                 onClick={(e) => handleLink(e, link.href)}
                 className="flex items-baseline"
-                style={{ gap: 18, padding: '20px 0', borderBottom: isLast ? 'none' : '1px solid rgba(174,131,64,.16)' }}
+                style={{ gap: 18, padding: '20px 0', borderBottom: isLast ? 'none' : '1px solid rgba(158,99,2,.16)' }}
               >
-                <span className="font-mono text-gold" style={{ fontSize: 11 }}>
+                <span className="font-sans text-gold-bright" style={{ fontSize: 11 }}>
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <span className="font-serif leading-none" style={{ fontWeight: 300, fontSize: 'clamp(28px, 7.4vw, 38px)' }}>
@@ -140,7 +147,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             Falar com o contador
           </GoldButton>
           <p
-            className="font-mono uppercase text-center"
+            className="font-sans uppercase text-center"
             style={{ margin: '16px 0 0', fontSize: 10, letterSpacing: '.18em', color: 'rgba(242,239,233,.4)' }}
           >
             {SITE.location} · {SITE.crc}

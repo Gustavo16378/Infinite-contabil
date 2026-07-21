@@ -1,63 +1,113 @@
-import { SectionCorner } from '../ui/SectionCorner';
-import { DEPOIMENTO } from '../../data/depoimento';
+import { SectionEyebrow } from '../ui/SectionEyebrow';
+import { DEPOIMENTOS, DEPOIMENTOS_HEADING } from '../../data/depoimento';
 
-// Seção 06 — Depoimento. Citação grande em serifada itálica (ilustrativa).
+// Seção 07 — Depoimentos. Fundo creme (#F2EDE4), texto charcoal.
+// Grid auto-fit de figures em cartão creme (#FBF8F1) com aspas gigantes.
+const REVEAL_DELAYS = ['', '100', '200'];
+
 export function Depoimento() {
   return (
     <section
-      id="depoimento"
-      className="relative overflow-hidden"
-      style={{ background: '#232120', padding: 'clamp(100px, 13vw, 180px) 0' }}
+      id="depoimentos"
+      style={{ background: '#F2EDE4', color: '#1C1B1A', scrollMarginTop: 78 }}
     >
-      <img
-        src={DEPOIMENTO.backgroundImage}
-        alt=""
-        loading="lazy"
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover"
-        style={{ filter: 'grayscale(70%) brightness(.65)' }}
-      />
-      <div className="absolute inset-0" style={{ background: 'rgba(30,29,27,.94)' }} />
-
       <div
-        className="relative mx-auto text-center"
-        style={{ maxWidth: 980, padding: '0 clamp(20px, 4vw, 48px)' }}
+        style={{
+          maxWidth: 1280,
+          margin: '0 auto',
+          padding: 'clamp(84px,13vh,150px) clamp(20px,6vw,72px)',
+        }}
       >
-        <SectionCorner label="06 — DEPOIMENTO" top={-40} />
-        <div data-reveal="0">
-          <span
-            aria-hidden="true"
-            className="block font-serif"
-            style={{ fontWeight: 300, fontSize: 'clamp(110px, 14vw, 180px)', lineHeight: 0.55, color: 'rgba(174,131,64,.35)', userSelect: 'none' }}
-          >
-            {'“'}
-          </span>
-          <p
-            className="font-serif"
-            style={{
-              margin: '8px 0 0',
-              fontStyle: 'italic',
-              fontWeight: 300,
-              fontSize: 'clamp(24px, 3.2vw, 42px)',
-              lineHeight: 1.35,
-              textWrap: 'pretty',
-            }}
-          >
-            {DEPOIMENTO.quote}
-          </p>
-          <div style={{ margin: '36px auto 0', width: 56, height: 1, background: 'rgba(174,131,64,.6)' }} />
-          <p
-            className="font-mono uppercase"
-            style={{ margin: '22px 0 0', fontSize: 11, letterSpacing: '.26em', color: 'rgba(242,239,233,.6)' }}
-          >
-            {DEPOIMENTO.author}
-          </p>
-          <p
-            className="font-mono"
-            style={{ margin: '10px 0 0', fontSize: 9.5, letterSpacing: '.18em', color: 'rgba(242,239,233,.3)' }}
-          >
-            {DEPOIMENTO.disclaimer}
-          </p>
+        <div data-reveal="">
+          <SectionEyebrow
+            label={DEPOIMENTOS_HEADING.eyebrow}
+            color="rgba(28,27,26,.55)"
+          />
+        </div>
+        <h2
+          data-reveal="80"
+          style={{
+            marginTop: 24,
+            fontFamily: "'Fraunces',Georgia,serif",
+            fontWeight: 330,
+            fontSize: 'clamp(2.1rem,4.4vw,3.7rem)',
+            lineHeight: 1.08,
+            letterSpacing: '-.02em',
+          }}
+        >
+          {DEPOIMENTOS_HEADING.title} <em>{DEPOIMENTOS_HEADING.titleAccent}</em>.
+        </h2>
+        <div
+          style={{
+            marginTop: 'clamp(44px,6vh,72px)',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))',
+            gap: 'clamp(20px,2.5vw,36px)',
+          }}
+        >
+          {DEPOIMENTOS.map((d, i) => (
+            <figure
+              key={d.author}
+              data-reveal={REVEAL_DELAYS[i] ?? ''}
+              style={{
+                margin: 0,
+                background: '#FBF8F1',
+                boxShadow: '0 34px 74px -38px rgba(28,27,26,.4)',
+                padding: 'clamp(32px,3.5vw,46px)',
+              }}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  display: 'block',
+                  height: 44,
+                  fontFamily: "'Fraunces',Georgia,serif",
+                  fontSize: 96,
+                  lineHeight: 1,
+                  color: 'var(--gold-bright)',
+                }}
+              >
+                &ldquo;
+              </span>
+              <blockquote
+                style={{
+                  margin: 0,
+                  fontFamily: "'Fraunces',Georgia,serif",
+                  fontStyle: 'italic',
+                  fontWeight: 340,
+                  fontSize: 18.5,
+                  lineHeight: 1.6,
+                  color: 'rgba(28,27,26,.85)',
+                }}
+              >
+                {d.quote}
+              </blockquote>
+              <figcaption style={{ marginTop: 30 }}>
+                <span
+                  style={{
+                    display: 'block',
+                    fontSize: 12,
+                    letterSpacing: '.18em',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  {d.author}
+                </span>
+                <span
+                  style={{
+                    display: 'block',
+                    marginTop: 6,
+                    fontSize: 10.5,
+                    letterSpacing: '.18em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(28,27,26,.5)',
+                  }}
+                >
+                  {d.role}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>

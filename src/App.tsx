@@ -1,45 +1,16 @@
-import { Navbar } from './components/layout/Navbar';
-import { Footer } from './components/layout/Footer';
-import { Hero } from './components/sections/Hero';
-import { Numeros } from './components/sections/Numeros';
-import { Marquee } from './components/sections/Marquee';
-import { Frentes } from './components/sections/Frentes';
-import { ParaQuem } from './components/sections/ParaQuem';
-import { Depoimento } from './components/sections/Depoimento';
-import { Contador } from './components/sections/Contador';
-import { Metodo } from './components/sections/Metodo';
-import { Faq } from './components/sections/FAQ';
-import { Localizacao } from './components/sections/Localizacao';
-import { CtaFinal } from './components/sections/CtaFinal';
-import { useReveal } from './hooks/useReveal';
-import { useCounters } from './hooks/useCounters';
-import { useParallax } from './hooks/useParallax';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { Home } from './pages/Home';
+import { Artigo } from './pages/Artigo';
 
-// Site one-page da Infinite Contábil. Efeitos de scroll (reveal, contadores,
-// parallax) são registrados uma vez, no topo da árvore, e varrem o DOM via
-// atributos data-* — respeitando prefers-reduced-motion.
+// Layout roteado: home one-page em '/' e página de artigo em '/artigos/:slug'.
+// Rota desconhecida volta para a home. O SPA fallback do Cloudflare (public/_redirects)
+// garante que deep-links de /artigos/:slug não retornem 404.
 export default function App() {
-  useReveal();
-  useCounters();
-  useParallax();
-
   return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <Numeros />
-        <Marquee />
-        <Frentes />
-        <ParaQuem />
-        <Depoimento />
-        <Contador />
-        <Metodo />
-        <Faq />
-        <Localizacao />
-        <CtaFinal />
-      </main>
-      <Footer />
-    </>
+    <Routes>
+      <Route index element={<Home />} />
+      <Route path="/artigos/:slug" element={<Artigo />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }

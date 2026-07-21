@@ -1,43 +1,59 @@
+import { useState, type CSSProperties } from 'react';
 import { MARQUEE_ITEMS } from '../../data/marquee';
+import { Diamond } from '../ui/Diamond';
 
-// Seção 03 — faixa marquee em outline dourado, animação CSS infinita.
-// aria-hidden (decorativa). O texto é duplicado para o loop translateX(-50%).
-const phrase = MARQUEE_ITEMS.join(' · ');
-const line = `${phrase} · ${phrase} · `;
-
-const spanStyle: React.CSSProperties = {
-  fontWeight: 300,
-  fontSize: 'clamp(56px, 8vw, 120px)',
-  lineHeight: 1,
+// Seção 03 — faixa marquee (aria-hidden, decorativa). Frentes em caps separadas
+// por losango caramelo; a lista é duplicada em dois grupos para o loop contínuo.
+const itemStyle: CSSProperties = {
+  fontFamily: "'Fraunces', Georgia, serif",
+  fontWeight: 340,
+  fontSize: 'clamp(1.05rem, 1.9vw, 1.5rem)',
+  letterSpacing: '.14em',
   textTransform: 'uppercase',
-  letterSpacing: '.03em',
-  color: 'transparent',
-  WebkitTextStroke: '1px rgba(174,131,64,.45)',
-  paddingRight: '.5em',
+  color: 'rgba(242,239,233,.85)',
+  padding: '0 30px',
+  whiteSpace: 'nowrap',
 };
 
+function Group() {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center' }}>
+      {MARQUEE_ITEMS.map((item) => (
+        <span key={item} style={{ display: 'flex', alignItems: 'center' }}>
+          <span style={itemStyle}>{item}</span>
+          <Diamond filled color="var(--gold-bright)" size={8} />
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export function Marquee() {
+  const [paused, setPaused] = useState(false);
+
   return (
     <div
       aria-hidden="true"
-      className="overflow-hidden"
       style={{
+        overflow: 'hidden',
         background: '#1C1B1A',
-        borderBottom: '1px solid rgba(174,131,64,.18)',
-        padding: 'clamp(20px, 3vw, 34px) 0',
+        borderBottom: '1px solid color-mix(in srgb, var(--gold) 12%, transparent)',
+        padding: '26px 0',
       }}
     >
       <div
-        data-anim=""
-        className="flex font-serif"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
         style={{
-          whiteSpace: 'nowrap',
+          display: 'flex',
           width: 'max-content',
-          animation: 'omMarquee 60s linear infinite',
+          alignItems: 'center',
+          animation: 'marquee var(--marquee-dur) linear infinite',
+          animationPlayState: paused ? 'paused' : 'var(--anim-play)',
         }}
       >
-        <span style={spanStyle}>{line}</span>
-        <span style={spanStyle}>{line}</span>
+        <Group />
+        <Group />
       </div>
     </div>
   );

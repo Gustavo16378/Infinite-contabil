@@ -1,14 +1,13 @@
 import { GoldButton } from '../ui/GoldButton';
-import { Diamond } from '../ui/Diamond';
-import { InfinityMark } from '../ui/InfinityMark';
+import { SectionEyebrow } from '../ui/SectionEyebrow';
 import { HERO, HERO_IMAGE } from '../../data/hero';
 import { WHATSAPP_URL } from '../../data/contato';
 
-// Seção 01 — Hero fullscreen com imagem de fundo, headline editorial gigante,
-// barra de credenciais e indicador de scroll animado.
+// Seção 01 — Hero fullscreen: imagem de fundo com overlay em 3 camadas,
+// headline editorial, CTA WhatsApp, indicador de scroll e barra de credenciais.
 export function Hero() {
   return (
-    <header
+    <section
       id="inicio"
       className="relative flex flex-col justify-end overflow-hidden"
       style={{ minHeight: '100svh', background: '#1C1B1A', scrollMarginTop: 78 }}
@@ -16,129 +15,153 @@ export function Hero() {
       <img
         src={HERO_IMAGE}
         alt={HERO.imageAlt}
-        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover"
-        style={{ filter: 'grayscale(35%) contrast(1.08) brightness(.8)' }}
+        style={{ filter: 'saturate(.92) brightness(.92) contrast(1.05)' }}
       />
       <div
+        aria-hidden="true"
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(0deg, rgba(28,27,26,.92) 0%, rgba(28,27,26,.66) 55%, rgba(28,27,26,.5) 100%)',
+            'radial-gradient(1000px 640px at 94% 0%,rgba(201,151,83,.16),transparent 60%),linear-gradient(90deg,rgba(28,27,26,.75) 0%,rgba(28,27,26,.58) 50%,rgba(28,27,26,.45) 100%),linear-gradient(180deg,transparent 58%,rgba(28,27,26,.92) 100%)',
         }}
       />
-      <InfinityMark
-        strokeColor="rgba(174,131,64,.4)"
-        style={{ top: '-6%', right: '-14%', width: 'min(58vw, 840px)', opacity: 0.8 }}
-      />
+      <svg
+        viewBox="0 0 210 120"
+        fill="none"
+        aria-hidden="true"
+        data-hide-m=""
+        className="absolute"
+        style={{ right: '-14%', bottom: '-6%', width: 'min(720px, 72vw)', opacity: 0.07 }}
+      >
+        <path d="M55 8 L107 60 L55 112 L3 60 Z" stroke="var(--gold)" strokeWidth="1" />
+        <path d="M155 8 L207 60 L155 112 L103 60 Z" stroke="var(--gold)" strokeWidth="1" />
+      </svg>
 
       <div
         className="relative mx-auto w-full"
         style={{
-          maxWidth: 1360,
-          padding: '150px clamp(20px, 4vw, 48px) 0',
+          padding: '140px clamp(20px, 6vw, 72px) clamp(56px, 9vh, 96px)',
+          maxWidth: 1280,
           boxSizing: 'border-box',
         }}
       >
-        <p
-          data-reveal="0"
-          className="m-0 font-mono font-medium uppercase text-gold"
-          style={{ fontSize: 11, letterSpacing: '0.42em' }}
-        >
-          {HERO.eyebrow}
-        </p>
+        <div data-reveal="" style={{ marginBottom: 30 }}>
+          <SectionEyebrow label={HERO.eyebrow} color="rgba(242,239,233,.65)" />
+        </div>
         <h1
           data-reveal="90"
           className="font-serif"
           style={{
-            margin: '30px 0 0',
-            fontWeight: 300,
-            fontSize: 'clamp(52px, 8.6vw, 118px)',
-            lineHeight: 0.98,
-            letterSpacing: '-0.015em',
-            textWrap: 'balance',
+            margin: 0,
+            fontWeight: 320,
+            fontSize: 'clamp(2.9rem, 8.2vw, 6.6rem)',
+            lineHeight: 1.02,
+            letterSpacing: '-0.025em',
+            maxWidth: '12ch',
           }}
         >
-          {HERO.headline[0]}
-          <br />
-          {HERO.headline[1]}
-          <br />
-          <em style={{ fontStyle: 'italic', color: '#AE8340', fontWeight: 300 }}>
-            {HERO.headlineAccent}
-          </em>
+          {HERO.headline}{' '}
+          <em style={{ fontStyle: 'italic', fontWeight: 340 }}>{HERO.headlineAccent}</em>.
         </h1>
-        <div data-reveal="180" style={{ margin: '40px 0 0', width: 88, height: 1, background: '#AE8340' }} />
         <p
-          data-reveal="220"
+          data-reveal="180"
           style={{
-            margin: '26px 0 0',
-            fontSize: 'clamp(15px, 1.4vw, 17px)',
-            lineHeight: 1.7,
-            color: 'rgba(242,239,233,.74)',
+            marginTop: 28,
+            fontSize: 'clamp(15px, 1.6vw, 17.5px)',
+            lineHeight: 1.65,
+            color: 'rgba(242,239,233,.72)',
             maxWidth: '52ch',
           }}
         >
           {HERO.subtitle}
         </p>
         <div
-          data-reveal="300"
+          data-reveal="270"
           className="flex flex-wrap items-center"
-          style={{ margin: '44px 0 0', gap: 28 }}
+          style={{ marginTop: 44, gap: 28 }}
         >
-          <GoldButton href={WHATSAPP_URL}>{HERO.cta}</GoldButton>
+          <GoldButton href={WHATSAPP_URL} variant="caramelo" padding="19px 38px">
+            {HERO.cta}
+          </GoldButton>
         </div>
       </div>
 
       <div
-        data-anim=""
         data-hide-m=""
         aria-hidden="true"
-        className="absolute"
-        style={{
-          left: '50%',
-          bottom: 96,
-          width: 1,
-          height: 58,
-          background: 'rgba(174,131,64,.75)',
-          transformOrigin: 'top',
-          animation: 'omPulse 2.4s ease-in-out infinite',
-        }}
-      />
+        className="absolute flex flex-col items-center"
+        style={{ right: 'clamp(24px, 5vw, 64px)', bottom: 120, gap: 12 }}
+      >
+        <span
+          style={{
+            fontSize: 9.5,
+            letterSpacing: '0.34em',
+            color: 'rgba(242,239,233,.45)',
+            writingMode: 'vertical-rl',
+          }}
+        >
+          SCROLL
+        </span>
+        <span
+          style={{
+            width: 1,
+            height: 58,
+            background: 'var(--gold)',
+            animation: 'scrollline 2.4s ease-in-out infinite',
+            animationPlayState: 'var(--anim-play)',
+          }}
+        />
+      </div>
 
       <div
-        className="relative mx-auto w-full"
-        style={{ maxWidth: 1360, margin: '72px auto 0', padding: '0 clamp(20px, 4vw, 48px)', boxSizing: 'border-box' }}
+        className="relative"
+        style={{
+          borderTop: '1px solid color-mix(in srgb, var(--gold) 25%, transparent)',
+          background: 'rgba(28,27,26,.4)',
+        }}
       >
         <div
           data-cred=""
-          data-collapse-2=""
-          className="grid"
-          style={{
-            borderTop: '1px solid rgba(174,131,64,.3)',
-            gridTemplateColumns: 'repeat(4, 1fr)',
-          }}
+          className="mx-auto flex flex-wrap items-stretch"
+          style={{ maxWidth: 1280, padding: '0 clamp(20px, 6vw, 72px)' }}
         >
-          {HERO.credentials.map((cred, index) => (
-            <div
-              key={cred}
-              className="flex items-center"
-              style={{
-                gap: 12,
-                padding: index === 0 ? '20px 8px 22px' : '20px 8px 22px 24px',
-                borderLeft: index === 0 ? undefined : '1px solid rgba(174,131,64,.25)',
-              }}
-            >
-              <Diamond size={6} />
-              <span
-                className="font-mono uppercase"
-                style={{ fontSize: 10.5, letterSpacing: '.22em', color: 'rgba(242,239,233,.6)' }}
-              >
-                {cred}
-              </span>
-            </div>
-          ))}
+          {HERO.credentials.map((cred, index) => {
+            const isFirst = index === 0;
+            const isLast = index === HERO.credentials.length - 1;
+            const padding = isFirst
+              ? '17px 28px 17px 0'
+              : isLast
+                ? '17px 0 17px 28px'
+                : '17px 28px';
+            return (
+              <div key={cred} className="flex" style={{ alignItems: 'stretch' }}>
+                {!isFirst && (
+                  <span
+                    data-hide-m=""
+                    style={{
+                      width: 1,
+                      background: 'color-mix(in srgb, var(--gold) 35%, transparent)',
+                    }}
+                  />
+                )}
+                <span
+                  className="uppercase"
+                  style={{
+                    padding,
+                    fontSize: 10.5,
+                    letterSpacing: '0.24em',
+                    color: 'rgba(242,239,233,.62)',
+                  }}
+                >
+                  {cred}
+                </span>
+              </div>
+            );
+          })}
         </div>
       </div>
-    </header>
+    </section>
   );
 }

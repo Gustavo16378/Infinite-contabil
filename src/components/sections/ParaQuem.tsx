@@ -1,83 +1,85 @@
-import { SectionCorner } from '../ui/SectionCorner';
 import { SectionEyebrow } from '../ui/SectionEyebrow';
-import { Diamond } from '../ui/Diamond';
-import { SEGMENTOS, SEGMENTOS_CTA, PARA_QUEM_HEADING } from '../../data/segmentos';
-import { WHATSAPP_URL } from '../../data/contato';
+import { SEGMENTOS, PARA_QUEM_HEADING } from '../../data/segmentos';
 
-// Seção 04 — Para quem. Grid de segmentos atendidos + card de convite.
+// Seção 05 — Para quem. Grid de segmentos que confiam os números à Infinite.
 export function ParaQuem() {
   return (
     <section
-      id="paraquem"
-      style={{ background: '#262422', padding: 'clamp(88px, 11vw, 150px) 0', scrollMarginTop: 78 }}
+      id="para-quem"
+      style={{ background: '#F2EDE4', color: '#1C1B1A', scrollMarginTop: 78 }}
     >
-      <div className="shell relative">
-        <SectionCorner label="04 — PARA QUEM" />
-        <div data-reveal="0" style={{ maxWidth: 760 }}>
-          <SectionEyebrow label={PARA_QUEM_HEADING.eyebrow} />
-          <h2
-            className="font-serif"
-            style={{ margin: '22px 0 0', fontWeight: 300, fontSize: 'clamp(34px, 4.6vw, 64px)', lineHeight: 1.05 }}
-          >
-            {PARA_QUEM_HEADING.title}
-          </h2>
+      <div
+        style={{
+          maxWidth: 1280,
+          margin: '0 auto',
+          padding: 'clamp(84px,13vh,150px) clamp(20px,6vw,72px)',
+        }}
+      >
+        <div data-reveal="">
+          <SectionEyebrow
+            label={PARA_QUEM_HEADING.eyebrow}
+            color="rgba(28,27,26,.55)"
+          />
         </div>
+        <h2
+          data-reveal="80"
+          className="font-serif"
+          style={{
+            marginTop: 24,
+            fontWeight: 330,
+            fontSize: 'clamp(2.1rem,4.4vw,3.7rem)',
+            lineHeight: 1.08,
+            letterSpacing: '-.02em',
+            maxWidth: '20ch',
+          }}
+        >
+          Quem confia os números <em>à Infinite</em>.
+        </h2>
 
         <div
-          data-collapse=""
-          className="grid"
           style={{
-            marginTop: 'clamp(48px, 6vw, 80px)',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: 'clamp(36px, 4vw, 64px) clamp(32px, 4vw, 72px)',
+            marginTop: 'clamp(44px,6vh,72px)',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))',
+            columnGap: 56,
+            rowGap: 0,
           }}
         >
           {SEGMENTOS.map((segmento, index) => (
             <div
               key={segmento.title}
-              data-reveal={(index % 3) * 80}
-              style={{ borderTop: '1px solid rgba(174,131,64,.28)', paddingTop: 24 }}
+              data-reveal={String((index % 3) * 60)}
+              style={{ borderTop: '1px solid rgba(28,27,26,.2)', padding: '26px 0 38px' }}
             >
-              <Diamond size={8} />
-              <h3
+              <span
                 className="font-serif"
-                style={{ margin: '18px 0 0', fontWeight: 400, fontSize: 'clamp(21px, 2vw, 26px)', lineHeight: 1.2 }}
+                style={{ fontStyle: 'italic', fontSize: 14, color: 'var(--gold-ink)' }}
+              >
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h4
+                className="font-serif"
+                style={{
+                  marginTop: 12,
+                  fontWeight: 380,
+                  fontSize: 23,
+                  letterSpacing: '-.01em',
+                }}
               >
                 {segmento.title}
-              </h3>
-              <p style={{ margin: '10px 0 0', fontSize: 14, lineHeight: 1.7, color: 'rgba(242,239,233,.58)' }}>
+              </h4>
+              <p
+                style={{
+                  marginTop: 10,
+                  fontSize: 14,
+                  lineHeight: 1.6,
+                  color: 'rgba(28,27,26,.62)',
+                }}
+              >
                 {segmento.description}
               </p>
             </div>
           ))}
-
-          <div
-            data-reveal="160"
-            className="flex flex-col justify-between"
-            style={{ borderTop: '1px solid rgba(174,131,64,.28)', paddingTop: 24, gap: 16 }}
-          >
-            <p
-              className="m-0 font-serif"
-              style={{
-                fontStyle: 'italic',
-                fontWeight: 300,
-                fontSize: 'clamp(19px, 1.9vw, 24px)',
-                lineHeight: 1.35,
-                color: 'rgba(242,239,233,.85)',
-              }}
-            >
-              {SEGMENTOS_CTA.question}
-            </p>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="gold-link self-start"
-              style={{ fontSize: 12, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase' }}
-            >
-              {SEGMENTOS_CTA.cta}
-            </a>
-          </div>
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-// Para quem (seção 04) — grid de segmentos atendidos.
+// Para quem (seção 05) — grid de segmentos atendidos.
 
 export interface Segmento {
   title: string;
@@ -6,26 +6,33 @@ export interface Segmento {
 }
 
 export const SEGMENTOS: Segmento[] = [
-  { title: 'Empresas e comércio', description: 'Do MEI ao lucro real, com rotina fiscal completa.' },
-  { title: 'Médicos e clínicas', description: 'PJ médica, equiparação hospitalar e folha.' },
+  {
+    title: 'Empresários e sociedades',
+    description: 'Do Simples ao Lucro Presumido, com folha e obrigações em dia.',
+  },
+  {
+    title: 'Médicos e clínicas',
+    description: 'PJ médica, equiparação hospitalar e tributação da saúde.',
+  },
   {
     title: 'Produtores rurais',
-    description: 'ITR, LCDPR e a contabilidade da porteira para dentro.',
+    description: 'ITR, LCDPR e o planejamento fiscal do ano-safra.',
   },
-  { title: 'Pessoas físicas', description: 'Imposto de renda, pensões e cálculos revisionais.' },
   {
-    title: 'Advogados e escritórios',
+    title: 'Advogados e partes em litígio',
     description: 'Cálculos judiciais e assistência técnica pericial.',
+  },
+  {
+    title: 'Profissionais liberais',
+    description: 'Autônomos que faturam como PJ e precisam do regime certo.',
+  },
+  {
+    title: 'MEI em transição para ME',
+    description: 'O salto de enquadramento sem susto fiscal.',
   },
 ];
 
-// Card final do grid (convite ao contato).
-export const SEGMENTOS_CTA = {
-  question: 'Não se encontrou na lista?',
-  cta: 'Fale direto com o contador →',
-} as const;
-
 export const PARA_QUEM_HEADING = {
   eyebrow: 'Para quem',
-  title: 'Quem o escritório atende',
+  title: 'Quem confia os números à Infinite.',
 } as const;

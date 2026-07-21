@@ -1,18 +1,21 @@
 // Conteúdo do Hero (seção 01).
 
+import { IMAGENS } from './imagens';
+
 export const HERO = {
-  eyebrow: 'Contabilidade · Perícia · Palmas–TO',
-  // A headline usa quebras e um trecho em itálico dourado (`accent`).
-  headline: ['Seu patrimônio,', 'em ordem.'],
-  headlineAccent: 'Sempre.',
+  eyebrow: 'Contabilidade e perícia contábil',
+  // v2: headline em uma linha + acento. O <em> é itálico (peso 340) na MESMA
+  // cor da headline (off-white) — não é dourado. O ponto final é renderizado
+  // no componente, após o acento.
+  headline: 'Contabilidade que protege',
+  headlineAccent: 'patrimônio',
   subtitle:
-    'Contabilidade com rigor de perícia — da rotina fiscal da sua empresa ao laudo que decide um processo em juízo. Euripedes Jr · CRC TO 2431.',
-  cta: 'Falar com o contador',
-  imageAlt: 'Arquitetura escura dramática vista de baixo',
-  // Barra de credenciais na base do hero.
-  credentials: ['CRC TO 2431', 'Perícias judiciais', 'Empresarial · Rural', 'Palmas — TO'],
+    'Contabilidade empresarial, rural, clínicas médicas e perícia contábil em Palmas–TO.',
+  cta: 'Falar no WhatsApp',
+  // Imagem de fundo é decorativa (o overlay carrega o contraste).
+  imageAlt: '',
+  // Barra de credenciais na base do hero (3 itens na v2).
+  credentials: ['CRC TO 2431', 'Palmas–TO', 'Atendimento em todo o Tocantins'],
 } as const;
 
-// Hero: https://images.unsplash.com/photo-1511818966892-d7d671e672a2
-export const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?q=80&w=1920&auto=format&fit=crop';
+export const HERO_IMAGE = IMAGENS.heroArquitetura;

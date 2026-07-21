@@ -21,7 +21,7 @@ export function Logo({ variant = 'nav' }: LogoProps) {
         fill="none"
         aria-hidden="true"
       >
-        <polygon points="17,14 28,3 39,14 28,25" fill="#AE8340" />
+        <polygon points="17,14 28,3 39,14 28,25" fill="#9E6302" />
         <polygon points="3,14 14,3 25,14 14,25" fill="none" stroke="#F2EFE9" strokeWidth="1.6" />
       </svg>
       <span className="flex flex-col" style={{ gap: isFooter ? 4 : 3 }}>

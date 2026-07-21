@@ -1,2 +1,7 @@
-// Faixa marquee (seção 03) — palavras em outline dourado.
-export const MARQUEE_ITEMS = ['Perícia', 'Empresarial', 'Rural', 'Clínicas'] as const;
+// Faixa marquee (seção Marquee) — frentes em caps, separadas por losango caramelo.
+export const MARQUEE_ITEMS = [
+  'Contabilidade empresarial',
+  'Perícia contábil',
+  'Contabilidade rural',
+  'Clínicas médicas',
+] as const;

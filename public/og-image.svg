@@ -4,7 +4,7 @@
 
   <!-- Marca infinito -->
   <g transform="translate(509.7,94.8) scale(4.3)">
-    <polygon points="17,14 28,3 39,14 28,25" fill="#AE8340"/>
+    <polygon points="17,14 28,3 39,14 28,25" fill="#9E6302"/>
     <polygon points="3,14 14,3 25,14 14,25" fill="none" stroke="#F2EFE9" stroke-width="1.6"/>
   </g>
 
@@ -12,13 +12,13 @@
   <text x="600" y="282" text-anchor="middle" font-family="Archivo, Arial, sans-serif"
         font-size="58" font-weight="600" letter-spacing="20" fill="#F2EFE9">INFINITE</text>
   <text x="600" y="320" text-anchor="middle" font-family="Archivo, Arial, sans-serif"
-        font-size="21" font-weight="500" letter-spacing="34" fill="#AE8340">CONTÁBIL</text>
+        font-size="21" font-weight="500" letter-spacing="34" fill="#9E6302">CONTÁBIL</text>
 
-  <line x1="560" y1="356" x2="640" y2="356" stroke="#AE8340" stroke-width="1"/>
+  <line x1="560" y1="356" x2="640" y2="356" stroke="#9E6302" stroke-width="1"/>
 
   <!-- Tagline -->
   <text x="600" y="452" text-anchor="middle" font-family="Fraunces, Georgia, serif"
-        font-size="66" font-weight="400" fill="#F2EFE9">Seu patrimônio, <tspan fill="#AE8340" font-style="italic">em ordem.</tspan></text>
+        font-size="66" font-weight="400" fill="#F2EFE9">Seu patrimônio, <tspan fill="#9E6302" font-style="italic">em ordem.</tspan></text>
 
   <!-- Sub -->
   <text x="600" y="540" text-anchor="middle" font-family="Archivo, Arial, sans-serif"

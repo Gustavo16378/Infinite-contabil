@@ -5,6 +5,8 @@ export interface NavLink {
   href: string;
   /** Exibe no menu desktop (o menu mobile mostra todos os itens). */
   desktop: boolean;
+  /** Rótulo alternativo no rodapé (ex.: 'Datas e obrigações'). */
+  footerLabel?: string;
 }
 
 export const SITE = {
@@ -18,16 +20,15 @@ export const SITE = {
   credit: { label: 'Site por Gustavo Dev', url: 'https://gustavodev.dev' },
 } as const;
 
-// Âncoras de navegação. O protótipo mantém o menu desktop enxuto (estética
-// luxury); "Para quem" aparece só no mobile e "Localização" é a seção nova.
-// TODO: o PROMPT lista também "Início" e "Para quem" no desktop; mantidos fora
-// para preservar o respiro do protótipo — basta marcar `desktop: true` p/ exibir.
+// Âncoras de navegação (ordem v2). Hrefs são hash puro (#secao); a página de
+// artigo prefixa '/' via useAnchorNav. Os ids das seções DEVEM casar com estes.
 export const NAV_LINKS: NavLink[] = [
   { label: 'Atuação', href: '#atuacao', desktop: true },
-  { label: 'Para quem', href: '#paraquem', desktop: false },
+  { label: 'Para quem', href: '#para-quem', desktop: true },
+  { label: 'Obrigações', href: '#obrigacoes', desktop: true, footerLabel: 'Datas e obrigações' },
   { label: 'O contador', href: '#contador', desktop: true },
-  { label: 'Método', href: '#metodo', desktop: true },
+  { label: 'Alcance', href: '#alcance', desktop: true },
+  { label: 'Artigos', href: '#artigos', desktop: true },
   { label: 'FAQ', href: '#faq', desktop: true },
-  { label: 'Localização', href: '#localizacao', desktop: true },
-  { label: 'Contato', href: '#contato', desktop: true },
+  { label: 'Localização', href: '#localizacao', desktop: false },
 ];
