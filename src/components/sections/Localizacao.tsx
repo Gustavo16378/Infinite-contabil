@@ -54,8 +54,10 @@ export function Localizacao() {
         scrollMarginTop: 78,
       }}
     >
+      {/* data-stack-reverse: no mobile o bloco de texto sobe e o mapa desce, para a
+          seção abrir pelo título ("Onde estamos") e não por um mapa sem contexto. */}
       <div
-        data-stack=""
+        data-stack-reverse=""
         style={{
           maxWidth: 1280,
           margin: '0 auto',
@@ -65,13 +67,17 @@ export function Localizacao() {
           alignItems: 'center',
         }}
       >
-        {/* Mapa: wrapper com borda dourada 1px + filtro para sentar na paleta escura */}
+        {/* Mapa: wrapper com borda dourada 1px + filtro para sentar na paleta escura.
+            O iframe é posicionado em inset:0 — `height:100%` contra um pai de altura
+            automática não resolve e o embed colapsava para a altura padrão. */}
         <div
           data-reveal=""
+          data-map-frame=""
           style={{
+            position: 'relative',
             flex: '1 1 55%',
             border: '1px solid color-mix(in srgb,var(--gold) 30%,transparent)',
-            minHeight: 'clamp(340px,48vh,520px)',
+            minHeight: 'clamp(320px,46vh,520px)',
             background: '#232120',
             alignSelf: 'stretch',
           }}
@@ -81,6 +87,8 @@ export function Localizacao() {
             src={MAPS_EMBED_URL}
             loading="lazy"
             style={{
+              position: 'absolute',
+              inset: 0,
               display: 'block',
               width: '100%',
               height: '100%',

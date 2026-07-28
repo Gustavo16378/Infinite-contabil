@@ -84,7 +84,10 @@ export function Obrigacoes() {
           style={{
             marginTop: 'clamp(36px, 5vh, 56px)',
             display: 'flex',
-            gap: 36,
+            // Gap e corpo encolhem junto com a tela: os três regimes cabem em uma
+            // linha só a partir de ~360px. O wrap fica como rede de segurança —
+            // quando disparava, a tab ativa sublinhava longe da régua da direita.
+            gap: 'clamp(18px, 5vw, 36px)',
             borderBottom: '1px solid rgba(242,239,233,.15)',
             flexWrap: 'wrap',
             maxWidth: 640,
@@ -104,10 +107,11 @@ export function Obrigacoes() {
                   marginBottom: -1,
                   cursor: 'pointer',
                   padding: '12px 2px',
-                  fontSize: 12,
+                  fontSize: 'clamp(10px, 2.7vw, 12px)',
                   fontWeight: 500,
-                  letterSpacing: '.18em',
+                  letterSpacing: 'clamp(.1em, .4vw, .18em)',
                   textTransform: 'uppercase',
+                  whiteSpace: 'nowrap',
                   color: active ? '#F2EFE9' : 'rgba(242,239,233,.45)',
                   transition: 'color .3s ease, border-color .3s ease',
                 }}
@@ -124,9 +128,11 @@ export function Obrigacoes() {
               key={`${o.dia}-${o.obrigacao}`}
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'minmax(96px, auto) 1fr',
-                columnGap: 'clamp(20px, 3vw, 34px)',
-                padding: '27px 0',
+                // A coluna do dia era fixa em 96px — num viewport de 390px sobrava
+                // pouco para o nome da obrigação, que quebrava em duas linhas.
+                gridTemplateColumns: 'minmax(clamp(62px, 17vw, 96px), auto) 1fr',
+                columnGap: 'clamp(16px, 3vw, 34px)',
+                padding: 'clamp(22px, 3.4vw, 27px) 0',
                 borderBottom:
                   '1px solid color-mix(in srgb, var(--gold-bright) 17%, transparent)',
                 alignItems: 'start',
@@ -136,7 +142,7 @@ export function Obrigacoes() {
                 className="font-serif"
                 style={{
                   fontWeight: 310,
-                  fontSize: 'clamp(2.9rem, 4.6vw, 4rem)',
+                  fontSize: 'clamp(2.5rem, 10vw, 4rem)',
                   lineHeight: 0.88,
                   letterSpacing: '-.02em',
                   color: 'var(--gold)',
@@ -173,12 +179,20 @@ export function Obrigacoes() {
                 <span
                   style={{
                     display: 'flex',
-                    alignItems: 'center',
+                    // baseline (e não center) para o losango acompanhar a primeira
+                    // linha quando o público quebra em duas — mesmo padrão das
+                    // listas do artigo.
+                    alignItems: 'baseline',
                     gap: 10,
                     marginTop: 13,
                   }}
                 >
-                  <Diamond filled color="var(--gold-bright)" size={5} />
+                  <Diamond
+                    filled
+                    color="var(--gold-bright)"
+                    size={5}
+                    style={{ position: 'relative', top: -1 }}
+                  />
                   <span
                     style={{
                       fontSize: 10.5,

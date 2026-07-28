@@ -228,29 +228,40 @@ export function Artigo() {
               'radial-gradient(900px 560px at 88% 0%, rgba(201,151,83,.1), transparent 62%), #1C1B1A',
           }}
         >
+          {/* Topo: a navbar fixa ocupa 78px — o padding só precisa vencer isso mais
+              um respiro. O valor anterior (mín. 150px / 22vh) abria ~110px de vazio
+              embaixo dela no mobile. */}
           <div
             style={{
               maxWidth: 820,
               margin: '0 auto',
-              padding: 'clamp(150px, 22vh, 220px) clamp(20px, 6vw, 72px) clamp(64px, 9vh, 100px)',
+              padding: 'clamp(112px, 14vh, 168px) clamp(20px, 6vw, 72px) clamp(56px, 8vh, 88px)',
             }}
           >
             <a
               data-reveal=""
               {...anchorProps('#artigos')}
+              className="btn-ghost"
               style={{
-                display: 'inline-block',
-                fontSize: 11,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 10,
+                padding: '11px 20px',
+                borderRadius: 2,
+                fontSize: 10.5,
+                fontWeight: 600,
                 letterSpacing: '0.2em',
                 textTransform: 'uppercase',
-                color: 'rgba(242,239,233,.6)',
               }}
             >
-              ← Voltar ao site
+              <span aria-hidden="true" style={{ fontSize: 14, lineHeight: 1 }}>
+                ←
+              </span>
+              Voltar ao site
             </a>
             <div
               data-reveal="40"
-              style={{ marginTop: 30, display: 'flex', alignItems: 'center', gap: 16 }}
+              style={{ marginTop: 34, display: 'flex', alignItems: 'center', gap: 16 }}
             >
               <span style={{ width: 44, height: 1, background: 'var(--gold)' }} />
               <span

@@ -147,6 +147,7 @@ export function Hero() {
                   />
                 )}
                 <span
+                  data-cred-item=""
                   className="uppercase"
                   style={{
                     padding,

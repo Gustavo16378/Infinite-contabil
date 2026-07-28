@@ -287,14 +287,31 @@
   [data-collapse-2] {
     grid-template-columns: repeat(2, 1fr) !important;
   }
+  /* Barra de credenciais do hero. No mobile ela quebra em duas linhas e os
+     filetes verticais somem (data-hide-m); as bordas por item, herdadas do
+     desktop, viravam réguas soltas no meio da faixa, e o padding assimétrico
+     (17px 28px 17px 0) abria um vão de 56px entre os dois primeiros. Vira uma
+     faixa centrada, com respiro simétrico e sem filete interno. */
+  [data-cred] {
+    justify-content: center !important;
+  }
   [data-cred] > * {
-    border-left: none !important;
-    border-top: 1px solid rgba(158, 99, 2, 0.2) !important;
+    border: none !important;
+  }
+  [data-cred-item] {
+    padding: 12px 14px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.2em !important;
   }
   [data-hide-m] {
     display: none !important;
   }
   [data-stack] {
     flex-direction: column !important;
+  }
+  /* Empilha invertendo a ordem do DOM — usado na Localização, onde o mapa vem
+     primeiro no markup (grid do desktop) mas deve descer no mobile. */
+  [data-stack-reverse] {
+    flex-direction: column-reverse !important;
   }
 }

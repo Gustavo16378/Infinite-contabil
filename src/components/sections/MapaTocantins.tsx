@@ -4,6 +4,10 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 // Palmas ganha losango sólido + pulso (tPulse); as demais recebem linha
 // tracejada animada (dashmove) partindo da capital. Path e coordenadas são
 // intocáveis — só as cores foram tokenizadas.
+//
+// Iluminação: a luz nasce DENTRO do estado (halo recortado pelo próprio path,
+// ancorado em Palmas) — nunca de um retângulo por cima da seção, que revelava
+// as bordas do viewBox como uma caixa clara sobre o fundo charcoal.
 
 const ORIGIN = { x: 191.0, y: 403.0 };
 
@@ -37,27 +41,43 @@ export function MapaTocantins() {
 
   return (
     <svg
-      viewBox="-80 -20 560 700"
+      viewBox="-56 -16 496 692"
       role="img"
       aria-label="Mapa do Tocantins com as cidades atendidas pela Infinite Contábil"
-      style={{ width: 'min(470px, 88%)', height: 'auto', display: 'block' }}
+      style={{ width: 'min(470px, 100%)', height: 'auto', display: 'block' }}
     >
       <defs>
-        <radialGradient id="toGlow" cx="48%" cy="58%" r="55%">
-          <stop offset="0%" stopColor="#C99753" stopOpacity="0.16" />
+        {/* Corpo do estado: quente e levemente mais claro que o charcoal da
+            seção, para o contorno ter de onde se destacar. */}
+        <linearGradient id="toFill" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0%" stopColor="#302B24" />
+          <stop offset="100%" stopColor="#211F1C" />
+        </linearGradient>
+
+        {/* Halo âmbar curto, com centro em Palmas. */}
+        <radialGradient id="toHalo">
+          <stop offset="0%" stopColor="#C99753" stopOpacity="0.3" />
+          <stop offset="55%" stopColor="#C99753" stopOpacity="0.09" />
           <stop offset="100%" stopColor="#C99753" stopOpacity="0" />
         </radialGradient>
-      </defs>
 
-      <rect x="-80" y="-20" width="560" height="700" fill="url(#toGlow)" />
+        {/* Recorta o halo pelo contorno do estado — a luz não vaza para fora. */}
+        <clipPath id="toClip">
+          <path d={STATE_PATH} />
+        </clipPath>
+      </defs>
 
       <path
         d={STATE_PATH}
-        fill="#26241F"
+        fill="url(#toFill)"
         stroke="var(--gold-bright)"
-        strokeWidth="1"
-        strokeOpacity="0.35"
+        strokeWidth="1.2"
+        strokeOpacity="0.55"
       />
+
+      <g clipPath="url(#toClip)">
+        <circle cx={ORIGIN.x} cy={ORIGIN.y} r="250" fill="url(#toHalo)" />
+      </g>
 
       {CITIES.map((city) => (
         <line
@@ -67,8 +87,8 @@ export function MapaTocantins() {
           x2={city.cx}
           y2={city.cy}
           stroke="var(--gold-bright)"
-          strokeWidth="0.6"
-          opacity="0.25"
+          strokeWidth="0.8"
+          opacity="0.32"
           strokeDasharray="4 3"
           style={{ animation: `dashmove ${city.dur} linear infinite`, animationPlayState: playState }}
         />
@@ -102,9 +122,9 @@ export function MapaTocantins() {
           key={`dot-${city.name}`}
           cx={city.cx}
           cy={city.cy}
-          r="3.5"
+          r="3.8"
           fill="var(--gold-bright)"
-          opacity="0.6"
+          opacity="0.9"
         />
       ))}
 
@@ -126,8 +146,8 @@ export function MapaTocantins() {
           x={city.tx}
           y={city.ty}
           fill="#F2EFE9"
-          opacity="0.55"
-          fontSize="11"
+          opacity="0.72"
+          fontSize="11.5"
           letterSpacing="2"
           textAnchor={city.anchor}
           fontFamily="Archivo, Helvetica, sans-serif"
