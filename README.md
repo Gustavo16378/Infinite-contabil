@@ -2,7 +2,7 @@
 
 Site institucional da **Infinite Contábil** — escritório de contabilidade e perícia contábil em Palmas–TO (Euripedes Jr, CRC TO 2431). Estética dark luxury editorial: charcoal profundo, dourado cor-mãe `#9E6302` com apoio caramelo `#C99753`, serifada _Fraunces_ para títulos e _Archivo_ para o corpo.
 
-Construído a partir dos protótipos navegáveis (`prototipo.html` — home; `artigo-mei-ou-me.html` — artigo), que são a fonte da verdade de layout, paleta, tipografia, textos e animações.
+Os protótipos navegáveis que originaram o layout, a paleta, a tipografia e as animações não são mais versionados — permanecem recuperáveis no histórico (`git show 8a3029c:prototipo.html`, `git show ae78a22:artigo-mei-ou-me.html`). A fonte da verdade atual é o código em `src/`.
 
 ## Stack
 
@@ -45,9 +45,11 @@ src/
   App.tsx          Rotas: / (Home) e /artigos/:slug (Artigo)
   main.tsx         Entrada React (BrowserRouter + StrictMode)
   index.css        Tokens (:root), base, keyframes, utilitários, responsivo
-public/
+public/           Publicado como está — nada aqui além do que o site serve
   _redirects       SPA fallback do Cloudflare (/* /index.html 200)
-  favicon.svg, apple-touch-icon.svg, og-image.jpg, og-image.svg
+  favicon.svg, apple-touch-icon.svg, og-image.jpg
+scripts/          Ferramentas de build — NÃO vão para dist/
+  gen-og.mjs, og-image.svg (fonte do OG image)
 ```
 
 ### Tokens de cor (contraste)
@@ -69,7 +71,7 @@ Reveals, contadores, parallax, marquee e as animações do mapa do Tocantins (pu
 
 ## Geração do OG image
 
-O `public/og-image.jpg` (1200×630) já está versionado. Para regenerá-lo a partir de `public/og-image.svg`:
+O `public/og-image.jpg` (1200×630) já está versionado. Para regenerá-lo a partir de `scripts/og-image.svg` (o SVG-fonte fica fora de `public/` justamente para não ser publicado):
 
 ```bash
 npm i -D sharp
