@@ -11,9 +11,7 @@ import {
   MAPS_ROUTE_URL,
 } from '../../data/contato';
 
-// E-mail institucional. Placeholder até haver uma fonte única em /data/contato.ts
-// (não é editável nesta seção); mantém o site publicável com o canal previsto no
-// protótipo. Ver "concerns" do retorno.
+// E-mail institucional do escritório.
 const EMAIL = 'contato@infinitecontabil.com.br';
 
 // WhatsApp legível derivado do número base (E.164) — sem hardcode do texto:
